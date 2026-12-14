@@ -1,0 +1,6 @@
+# same line endings on every computer, so builds never show files as changed
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.woff2 binary
+*.jar binary
