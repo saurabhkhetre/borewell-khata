@@ -1,0 +1,25 @@
+{
+  "name": "borewell-khata",
+  "version": "1.1.1",
+  "private": true,
+  "description": "Free, open-source, offline money book for borewell drilling businesses (Android).",
+  "scripts": {
+    "test": "node --test test/core.test.js",
+    "apk": "npm test && cap sync android && node scripts/gradle.js assembleRelease",
+    "apk:debug": "cap sync android && node scripts/gradle.js assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/filesystem": "8.1.5",
+    "@capacitor/share": "8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}

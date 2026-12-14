@@ -1,0 +1,9 @@
+{
+  "appId": "in.borewellkhata.app",
+  "appName": "Borewell Khata",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

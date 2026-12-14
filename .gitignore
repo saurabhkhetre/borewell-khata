@@ -1,0 +1,7 @@
+node_modules/
+build.log
+*.apk
+# signing key and its password: back these up privately, never commit them
+keystore/
+android/local.properties
+.claude/

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)">
+<title>Borewell Khata</title>
+<style>
+/* ---------- type: IBM Plex Sans (OFL), bundled so the app works offline ---------- */
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+A720-A7FF}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+A720-A7FF}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+A720-A7FF}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-devanagari-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-devanagari-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+25CC,U+A830-A839,U+A8E0-A8FF}
+
+/* ---------- tokens ---------- */
+:root{
+  --bg:#F6F5F1; --surface:#FFFFFF; --sunk:#EFEDE7; --ink:#15171A; --ink2:#5C626B; --ink3:#686D75; --line:#E6E3DC;
+  --brand:#17402F; --brand-ink:#FFFFFF; --brand-soft:#E5EEE8;
+  --in:#11744A; --in-soft:#E3F1E9; --out:#B33A2C; --out-soft:#F8E7E3; --warn-bg:#FBF2DC; --warn:#7A5600;
+  --shadow:0 1px 2px rgba(21,23,26,.05),0 1px 1px rgba(21,23,26,.03);
+  --r:14px; --r-sm:10px;
+  --top:var(--safe-area-inset-top,env(safe-area-inset-top,0px)); --bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));
+  --font:Plex,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111312; --surface:#1A1D1B; --sunk:#232724; --ink:#ECEEEC; --ink2:#A4AAA6; --ink3:#8F9691; --line:#2B302D;
+  --brand:#7FC6A0; --brand-ink:#0D1F16; --brand-soft:#1E3128;
+  --in:#5FCB93; --in-soft:#173126; --out:#F08A7B; --out-soft:#3A201C; --warn-bg:#2E2614; --warn:#E8C072;
+  --shadow:none;
+}}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;font:400 15px/1.45 var(--font);color:var(--ink);background:var(--bg);padding-bottom:calc(78px + var(--bottom));-webkit-font-smoothing:antialiased}
+.num,.amt{font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
+button{font:inherit;color:inherit}
+h1{font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin:0}
+h2{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0}
+small,.muted{color:var(--ink2);font-size:13px}
+
+/* ---------- frame ---------- */
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + var(--top)) 18px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.brand svg{width:22px;height:22px;color:var(--brand)}
+#save-st{border:0;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:500;background:var(--in-soft);color:var(--in);display:flex;align-items:center;gap:6px}
+#save-st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+#save-st.bad{background:var(--out);color:#fff}
+main{max-width:640px;margin:0 auto;padding:4px 16px 16px}
+section{display:none}section.on{display:block;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 2px 16px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 8px}
+
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--bottom))}
+nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:11.5px;font-weight:500;color:var(--ink3);border-radius:12px}
+nav svg{width:24px;height:24px}
+nav button.on{color:var(--brand)}
+nav button.on svg{stroke-width:2.1}
+
+/* ---------- surfaces ---------- */
+.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:16px;margin-bottom:12px}
+.card.flush{padding:4px 0}
+.hero{padding:18px 18px 16px}
+.hero-top{display:flex;justify-content:space-between;align-items:center}
+.month{border:0;background:var(--sunk);border-radius:999px;padding:6px 12px;font:500 13px var(--font);color:var(--ink);width:auto;height:auto}
+.hero-net{margin:14px 0 14px}
+.label{display:block;font-size:12.5px;color:var(--ink2);font-weight:500;margin-bottom:2px}
+.hero-net b{font-size:36px;line-height:1.1;font-weight:600;letter-spacing:-.03em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.split>div{background:var(--sunk);border-radius:var(--r-sm);padding:10px 12px}
+.split b{font-size:17px;font-weight:600}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.act{border:0;border-radius:var(--r);padding:16px 12px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px}
+.act i{font-style:normal;font-size:22px;line-height:1;font-weight:500}
+.act-out{background:var(--out);color:#fff}
+.act-in{background:var(--in);color:#fff}
+@media (prefers-color-scheme:dark){.act-out,.act-in{color:#111312}}
+.act:active,.btn:active,.chip:active{transform:scale(.98)}
+.banner{background:var(--warn-bg);color:var(--warn);border-radius:var(--r-sm);padding:12px 14px;margin:10px 0 0;font-size:14px;font-weight:500;cursor:pointer}
+
+/* ---------- lists ---------- */
+.day{display:flex;justify-content:space-between;padding:14px 16px 6px;font-size:12.5px;font-weight:600;color:var(--ink3)}
+.item{display:flex;align-items:center;gap:12px;padding:11px 16px;cursor:pointer;position:relative}
+.item+.item::before{content:"";position:absolute;top:0;left:66px;right:0;border-top:1px solid var(--line)}
+.item:active{background:var(--sunk)}
+.tile{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:13px;font-weight:600;background:var(--sunk);color:var(--ink2)}
+.tile.in{background:var(--in-soft);color:var(--in)}
+.tile.out{background:var(--out-soft);color:var(--out)}
+.grow{flex:1;min-width:0}
+.t1{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t2{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.end{text-align:right;white-space:nowrap}
+.end .amt{font-weight:600;font-size:15.5px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid var(--line)}
+.card:not(.flush) .line{padding:10px 0}
+.line:first-child{border-top:0}
+.block{display:block}
+.bar{height:4px;border-radius:2px;background:var(--sunk);margin-top:7px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--out);border-radius:2px;opacity:.75}
+.in{color:var(--in)}.out{color:var(--out)}
+.empty{padding:28px 20px;text-align:center;color:var(--ink2)}
+.empty b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+/* summary figures as rows: label left, amount right, so even lakh/crore amounts are never cut off */
+.stats{background:var(--sunk);border-radius:var(--r-sm);padding:2px 14px}
+.stats>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;font-size:14px;color:var(--ink2);font-weight:500}
+.stats>div+div{border-top:1px solid var(--line)}
+.stats b{font-size:16px;color:var(--ink);font-weight:600;white-space:nowrap;font-feature-settings:"tnum" 1}
+.stats+.line{border-top:0;margin-top:6px}
+.stats b.in{color:var(--in)}.stats b.out{color:var(--out)}
+.search{margin:4px 0 10px}
+
+/* ---------- controls ---------- */
+label{display:block;font-size:13px;color:var(--ink2);font-weight:500;margin:14px 0 6px}
+input,select{width:100%;height:48px;padding:0 14px;font:400 16px var(--font);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--ink3) 50%),linear-gradient(135deg,var(--ink3) 50%,transparent 50%);background-position:calc(100% - 19px) 21px,calc(100% - 14px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:-1px;border-color:transparent}
+input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:var(--brand);appearance:auto;-webkit-appearance:auto;vertical-align:-4px;margin-right:8px}
+input[type=file]{height:auto;padding:8px;font-size:14px;color:var(--ink2)}
+input[type=file]::file-selector-button{border:0;border-radius:8px;background:var(--brand-soft);color:var(--brand);font:600 14px var(--font);padding:10px 14px;margin-right:12px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:0 18px;margin-top:12px;background:var(--brand);color:var(--brand-ink);border:0;border-radius:var(--r-sm);font-size:16px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--out);border:1px solid var(--line)}
+.btn.small{display:inline-flex;width:auto;min-height:36px;padding:0 14px;margin:8px 8px 0 0;font-size:14px}
+.btn-sm{border:0;background:var(--brand-soft);color:var(--brand);font-weight:600;font-size:14px;border-radius:999px;padding:9px 14px;white-space:nowrap}
+.btn:disabled{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:500;color:var(--ink)}
+.chip[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sunk);border-radius:12px;padding:4px;gap:4px}
+.seg label{margin:0;text-align:center;padding:10px;border-radius:9px;font-size:15px;font-weight:600;color:var(--ink2);cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input[value=out]:checked){background:var(--surface);color:var(--out);box-shadow:var(--shadow)}
+.seg label:has(input[value=in]:checked){background:var(--surface);color:var(--in);box-shadow:var(--shadow)}
+.money{display:flex;align-items:baseline;justify-content:center;gap:4px;padding:18px 0 6px}
+.money span{font-size:30px;font-weight:500;color:var(--ink3)}
+.money input{border:0;background:transparent;height:auto;padding:0;width:6.5ch;font-size:44px;font-weight:600;letter-spacing:-.03em;text-align:left}
+.money input::placeholder{color:var(--ink3)}
+.money input:focus{outline:0}
+
+/* ---------- sheets ---------- */
+dialog.sheet{padding:0;border:0;margin:auto auto 0;width:100%;max-width:640px;max-height:94vh;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+dialog.sheet[open]{animation:up .22s cubic-bezier(.2,.8,.2,1)}
+dialog.sheet::backdrop{background:rgba(15,17,16,.42)}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.sheet form{display:flex;flex-direction:column;max-height:94vh}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 6px}
+.sheet-head b{font-size:18px;font-weight:600}
+.x{border:0;background:var(--sunk);width:34px;height:34px;border-radius:50%;font-size:16px;line-height:1;color:var(--ink2)}
+.sheet-body{overflow:auto;padding:4px 18px 8px;flex:1}
+.sheet-foot{padding:10px 18px calc(12px + var(--bottom));border-top:1px solid var(--line);background:var(--bg)}
+.sheet-foot .btn{margin-top:0}
+.sheet-foot .row .btn{margin-top:10px}
+
+#toast{position:fixed;left:50%;bottom:calc(92px + var(--bottom));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 2h2v5h-2z"/><path d="M12 8.5c-3 3.6-4.8 6.2-4.8 8.2a4.8 4.8 0 0 0 9.6 0c0-2-1.8-4.6-4.8-8.2z"/></svg>
+    Borewell Khata
+  </div>
+  <button id="save-st" type="button">Saved on phone</button>
+</header>
+<main>
+
+<!-- ======== Home ======== -->
+<section id="add" class="on">
+  <div class="card hero">
+    <div class="hero-top"><h2>Overview</h2><input id="f-month" class="month" type="month" aria-label="Month"></div>
+    <div class="hero-net"><span class="label" id="hm-label">Balance this month</span><b id="hm-net" class="num"></b></div>
+    <div class="split">
+      <div><span class="label">Money in</span><b id="hm-in" class="num in"></b></div>
+      <div><span class="label">Money out</span><b id="hm-out" class="num out"></b></div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="act act-out" id="go-out" type="button"><i>−</i>Money out</button>
+    <button class="act act-in" id="go-in" type="button"><i>+</i>Money in</button>
+  </div>
+  <div id="warn" class="banner" role="button" hidden></div>
+  <div class="sec-head"><h2>Entries</h2></div>
+  <input id="f-q" class="search" type="search" placeholder="Search name, note or category" aria-label="Search entries">
+  <div class="card flush" id="e-list"></div>
+</section>
+
+<!-- ======== Labour ======== -->
+<section id="labour">
+  <div class="page-head"><h1>Labour</h1><button class="btn-sm" id="w-add" type="button">+ Add worker</button></div>
+  <div class="card flush" id="w-listcard"><div id="w-list"></div></div>
+  <div id="w-detail" hidden></div>
+  <button class="btn ghost" id="w-pdf" type="button">Send labour report (PDF)</button>
+</section>
+
+<!-- ======== Points ======== -->
+<section id="bores">
+  <div class="page-head"><h1>Points</h1><button class="btn-sm" id="b-add" type="button">+ New point</button></div>
+  <label style="margin:0 4px 12px"><input type="checkbox" id="b-dueonly">Only points with money pending</label>
+  <div class="card flush" id="b-list"></div>
+</section>
+
+<!-- ======== Reports ======== -->
+<section id="report">
+  <div class="page-head"><h1>Reports</h1><input id="r-month" class="month" type="month" aria-label="Report month"></div>
+  <div class="card">
+    <div class="stats">
+      <div>Money in<b class="in num" id="r-in"></b></div>
+      <div>Money out<b class="out num" id="r-out"></b></div>
+      <div>Profit<b class="num" id="r-net"></b></div>
+    </div>
+    <p class="muted" style="margin:10px 0 0">Clear the month to see all time.</p>
+  </div>
+  <div class="sec-head"><h2>Diesel vs earning</h2></div><div class="card" id="r-diesel"></div>
+  <div class="sec-head"><h2>Spending by category</h2></div><div class="card" id="r-cat"></div>
+  <div class="sec-head"><h2>Paid to workers</h2></div><div class="card" id="r-staff"></div>
+  <div class="sec-head"><h2>Pending from customers</h2><small>all time</small></div><div class="card" id="r-due"></div>
+  <button class="btn" id="r-send" type="button">Send all data (Excel)</button>
+  <button class="btn ghost" id="r-pdf" type="button">Send labour report (PDF)</button>
+</section>
+
+<!-- ======== More ======== -->
+<section id="more">
+  <div class="page-head"><h1>More</h1></div>
+  <div class="sec-head" style="margin-top:0"><h2>Backup</h2></div>
+  <div class="card">
+    <p style="margin:0 0 6px;font-weight:500">Your data is saved on this phone the moment you tap Save.</p>
+    <p class="muted" style="margin:0" id="k-auto"></p>
+    <p class="muted" style="margin:6px 0 0" id="k-last"></p>
+    <button class="btn" id="k-export" type="button">Send all data (Excel)</button>
+    <button class="btn ghost" id="k-pdf" type="button">Send labour report (PDF)</button>
+    <p class="muted" style="margin:12px 0 0">"All data" sends 3 Excel sheets and a backup file. "Labour report" sends one PDF with every worker and every payment.</p>
+  </div>
+  <div class="sec-head"><h2>Restore</h2></div>
+  <div class="card">
+    <p class="muted" style="margin:0">Your current data is backed up first, so a restore can always be undone.</p>
+    <div id="k-snaps" style="margin-top:8px"></div>
+    <label for="k-import">Restore from a backup file</label>
+    <input id="k-import" type="file" accept=".json,application/json">
+  </div>
+  <div class="sec-head"><h2>Recycle bin</h2></div><div class="card" id="t-list"></div>
+  <div class="sec-head"><h2>History</h2><small>every add, edit and delete</small></div><div class="card" id="h-list"></div>
+  <p class="muted" style="text-align:center;margin:24px 0 8px">Borewell Khata <span id="app-ver"></span> · open source · works without internet<br>Your data never leaves this phone unless you send it.</p>
+</section>
+</main>
+
+<nav aria-label="Main">
+  <button data-tab="add" class="on" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.2 12 3.5l8.5 6.7V20a.8.8 0 0 1-.8.8H15v-6.3H9v6.3H4.3a.8.8 0 0 1-.8-.8z"/></svg>Home</button>
+  <button data-tab="labour" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.8-3.5 3.3-5.4 6.2-5.4s5.4 1.9 6.2 5.4M15.6 4.8a3.4 3.4 0 0 1 0 6.4M17.6 14.9c1.8.7 3 2.3 3.5 5.1"/></svg>Labour</button>
+  <button data-tab="bores" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8v6"/><path d="M12 10.6c-2.9 3.4-4.6 5.9-4.6 7.7a4.6 4.6 0 0 0 9.2 0c0-1.8-1.7-4.3-4.6-7.7z"/></svg>Points</button>
+  <button data-tab="report" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17v-5.5M11.5 17V5.5M16.5 17V9"/></svg>Reports</button>
+  <button data-tab="more" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg>More</button>
+</nav>
+
+<!-- ======== Sheets ======== -->
+<dialog class="sheet" id="e-sheet" aria-labelledby="e-title">
+  <form id="ef" autocomplete="off">
+    <div class="sheet-head"><b id="e-title">New entry</b><button class="x" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="sheet-body">
+      <div class="seg" role="radiogroup" aria-label="Type">
+        <label><input type="radio" name="kind" value="out" checked>Money out</label>
+        <label><input type="radio" name="kind" value="in">Money in</label>
+      </div>
+      <div class="money"><span>₹</span><input id="e-amt" class="num" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="0" required aria-label="Amount in rupees"></div>
+      <label>Category</label>
+      <div class="chips" id="e-cats" role="radiogroup" aria-label="Category"></div>
+      <select id="e-cat" hidden aria-hidden="true" tabindex="-1"></select>
+      <div id="e-wk-row" hidden><label for="e-wk">Worker</label><select id="e-wk"></select></div>
+      <div id="e-name-row"><label for="e-name">Name <small>(customer or shop)</small></label><input id="e-name" list="names" maxlength="80"></div>
+      <label>Paid by</label>
+      <div class="chips" id="e-modes" role="radiogroup" aria-label="Paid by">
+        <button type="button" class="chip" role="radio" data-mode="Cash">Cash</button><button type="button" class="chip" role="radio" data-mode="UPI">UPI</button><button type="button" class="chip" role="radio" data-mode="Bank">Bank</button>
+      </div>
+      <select id="e-mode" hidden aria-hidden="true" tabindex="-1"><option>Cash</option><option>UPI</option><option>Bank</option></select>
+      <div class="row">
+        <div><label for="e-date">Date</label><input id="e-date" type="date" required></div>
+        <div><label for="e-qty">Qty <small>(L / ft / pcs)</small></label><input id="e-qty" class="num" type="number" inputmode="decimal" step="any" min="0"></div>
+      </div>
+      <label for="e-bore">For which point <small>(optional)</small></label><select id="e-bore"></select>
+      <label for="e-note">Note / reason</label><input id="e-note" maxlength="200">
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="e-save">Save</button>
+      <div class="row" id="e-editbar" hidden>
+        <button type="button" class="btn ghost" id="e-cancel">Cancel</button>
+        <button type="button" class="btn danger" id="e-del">Delete</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="w-box" aria-labelledby="w-title">
+  <form id="wf" autocomplete="off">
+    <div class="sheet-head"><b id="w-title">New worker</b><button class="x" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="sheet-body">
+      <label for="w-name">Name</label><input id="w-name" required maxlength="60">
+      <div class="row">
+        <div><label for="w-joined">Came on</label><input id="w-joined" type="date" required></div>
+        <div><label for="w-phone">Phone</label><input id="w-phone" type="tel" maxlength="15"></div>
+      </div>
+      <label for="w-note">Work</label><input id="w-note" placeholder="Driller, helper, driver…" maxlength="100">
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="w-save">Save worker</button>
+      <div class="row" id="w-editbar" hidden>
+        <button type="button" class="btn ghost" id="w-cancel">Cancel</button>
+        <button type="button" class="btn danger" id="w-del">Delete</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="b-box" aria-labelledby="b-title">
+  <form id="bf" autocomplete="off">
+    <div class="sheet-head"><b id="b-title">New point</b><button class="x" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="sheet-body">
+      <label for="b-cust">Customer</label><input id="b-cust" required maxlength="80">
+      <div class="row">
+        <div><label for="b-vil">Village</label><input id="b-vil" maxlength="80"></div>
+        <div><label for="b-phone">Phone</label><input id="b-phone" type="tel" maxlength="15"></div>
+      </div>
+      <label for="b-date">Date</label><input id="b-date" type="date" required>
+      <div class="row">
+        <div><label for="b-feet">Depth (ft)</label><input id="b-feet" class="num" type="number" inputmode="numeric" min="0" max="5000"></div>
+        <div><label for="b-rate">Rate ₹/ft</label><input id="b-rate" class="num" type="number" inputmode="decimal" step="any" min="0"></div>
+      </div>
+      <div class="row">
+        <div><label for="b-casing">Casing (ft)</label><input id="b-casing" class="num" type="number" inputmode="numeric" min="0" max="5000"></div>
+        <div><label for="b-crate">Casing ₹/ft</label><input id="b-crate" class="num" type="number" inputmode="decimal" step="any" min="0"></div>
+      </div>
+      <label for="b-bill">Total bill (₹) <small>— fills itself from the rates</small></label>
+      <input id="b-bill" class="num" type="number" inputmode="decimal" step="0.01" min="0" required>
+      <label for="b-fill">Diesel used <small>(which fill it was drilled on)</small></label><select id="b-fill"></select>
+      <label for="b-note">Note</label><input id="b-note" placeholder="Water found at, etc." maxlength="200">
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="b-save">Save point</button>
+      <div class="row" id="b-editbar" hidden>
+        <button type="button" class="btn ghost" id="b-cancel">Cancel</button>
+        <button type="button" class="btn danger" id="b-del">Delete</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<datalist id="names"></datalist>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
