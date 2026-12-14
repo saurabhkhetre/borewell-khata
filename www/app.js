@@ -278,7 +278,7 @@ function renderEntries() {
     .sort((a, b) => b.date.localeCompare(a.date) || (b.at || 0) - (a.at || 0));
   if (!l.length) {
     $('e-list').innerHTML = !countRecords(db) ? `<div class="empty"><b>Welcome</b>Tap Money out or Money in to add your first entry.
-        <p style="margin:18px 0 0"><b>Used this app before?</b>Get everything back with its original dates. Do this first, before adding anything.</p>
+        <p style="margin:18px 0 0"><b>Used this app before?</b>Get everything back with its original dates. Pick the file with the newest date. Do this before adding anything.</p>
         <button type="button" class="btn ghost" data-recover>Bring back my data</button></div>`
       : q ? '<div class="empty"><b>No matches</b>Try a different word.</div>'
       : '<div class="empty"><b>No entries yet</b>Tap Money out or Money in to add the first one.</div>';

@@ -186,11 +186,13 @@ function toCsv(rows) {
 const countRecords = d => d ? ['entries', 'bores', 'workers'].reduce((n, k) => n + (d[k] || []).length, 0) : 0;
 // Daily backup name. `install` differs for every installation, so a reinstalled, still empty app can never
 // write over the good backup its predecessor left behind on the same day.
-const backupName = (day, install) => `khata-${day}-${install}.json`;
+// The date comes first because phones cut long file names short.
+const backupName = (day, install) => `${day} khata-${install}.json`;
 
-// backup files to delete so only the newest `keep` remain (names sort by date)
+// backup files to delete so only the newest `keep` remain, by the date in the name (older versions put it elsewhere)
 function pruneList(names, keep) {
-  const sorted = names.filter(n => n.endsWith('.json')).sort();
+  const key = n => (n.match(/\d{4}-\d{2}-\d{2}/) || [''])[0] + n;
+  const sorted = names.filter(n => n.endsWith('.json')).sort((a, b) => key(a) < key(b) ? -1 : 1);
   return sorted.slice(0, Math.max(0, sorted.length - keep));
 }
 

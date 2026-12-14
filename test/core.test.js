@@ -187,6 +187,6 @@ test('a reinstalled app can never write over the backup left by the previous ins
   assert.notEqual(k.backupName('2026-12-15', 'aaaa'), k.backupName('2026-12-15', 'bbbb'));
   assert.equal(k.countRecords(k.emptyDb()), 0);
   assert.equal(k.countRecords(null), 0);
-  const mixed = ['khata-2026-12-15-aaaa.json', 'khata-2026-11-01.json', 'khata-2026-12-14-zzzz.json'];
+  const mixed = ['2026-12-15 khata-aaaa.json', 'khata-2026-11-01.json', 'khata-2026-12-14-zzzz.json'];
   assert.deepEqual(k.pruneList(mixed, 2), ['khata-2026-11-01.json']);   // oldest day goes first, old and new names alike
 });
