@@ -182,6 +182,12 @@ function toCsv(rows) {
   return '﻿' + rows.map(r => r.map(cell).join(',')).join('\r\n');
 }
 
+// how many records a backup or database holds
+const countRecords = d => d ? ['entries', 'bores', 'workers'].reduce((n, k) => n + (d[k] || []).length, 0) : 0;
+// Daily backup name. `install` differs for every installation, so a reinstalled, still empty app can never
+// write over the good backup its predecessor left behind on the same day.
+const backupName = (day, install) => `khata-${day}-${install}.json`;
+
 // backup files to delete so only the newest `keep` remain (names sort by date)
 function pruneList(names, keep) {
   const sorted = names.filter(n => n.endsWith('.json')).sort();
@@ -189,5 +195,5 @@ function pruneList(names, keep) {
 }
 
 const api = {SCHEMA, LABOUR, MAX_AMOUNT, BIG_AMOUNT, FIELDS, toPaise, rs, amountError, sum, groupBy, boreStats, workerStats, fillStats, labourReport, makePdf,
-  emptyDb, migrate, pickNewest, listOf, upsert, softDelete, restoreFromTrash, purge, changes, toCsv, pruneList};
+  emptyDb, migrate, pickNewest, listOf, upsert, softDelete, restoreFromTrash, purge, changes, toCsv, countRecords, backupName, pruneList};
 if (typeof module === 'object') module.exports = api;

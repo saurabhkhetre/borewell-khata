@@ -41,14 +41,22 @@ Names and amounts in the screenshots are made up.
 | Wrong edit | **History** (More) keeps every add, edit and delete with old → new values. |
 | Saved data unreadable | It is set aside untouched (never overwritten) and you are told to restore a backup. |
 | Need an earlier day back | A backup is refreshed after each change and one is kept per day for 30 days. Your current data is backed up before any restore. |
-| App uninstalled | Daily backups are also written to `Documents/BorewellKhata/auto`, which stays after uninstall. Android's Google backup of app data is on too. |
-| Phone lost | **Send all data** to WhatsApp or Drive once a week; the app reminds you. |
+| App deleted | Every change is also written to `Documents/BorewellKhata/auto`, which stays after uninstall. Install the app again and tap **Bring back my data**. Newer Androids also offer "Keep app data" when uninstalling. |
+| Phone lost or broken | Turn on **automatic Google Drive backup** once (More). Every change is then copied to your own Drive. On the new phone tap **Bring back my data** and pick that file. Sending a copy to WhatsApp works too. |
+
+A restore brings back every record with its original dates and entry times, plus the recycle bin and history.
+
+### How can it back up to Drive without internet permission?
+
+You pick the place once in Android's own file picker, and the app keeps that one file up to date. The Google Drive
+app on the phone does the uploading. So there is no sign-in, no server, no API key and no app store involved, and any
+other storage app that appears in the picker works the same way. See
+[`BackupPlugin.java`](android/app/src/main/java/in/borewellkhata/app/BackupPlugin.java).
 
 ## Install
 
 Download the APK from the [Releases](../../releases) page, open it on the phone, and allow installing from
-that source once. To move to a new phone, use **More → Send all data** on the old one, then
-**More → Restore from a backup file** on the new one.
+that source once. On a new phone, tap **Bring back my data** on the first screen and pick your backup file.
 
 ## Build from source
 

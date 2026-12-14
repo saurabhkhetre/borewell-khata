@@ -231,7 +231,15 @@ dialog.sheet::backdrop{background:rgba(15,17,16,.42)}
 <!-- ======== More ======== -->
 <section id="more">
   <div class="page-head"><h1>More</h1></div>
-  <div class="sec-head" style="margin-top:0"><h2>Backup</h2></div>
+  <div id="c-card">
+    <div class="sec-head" style="margin-top:0"><h2>Automatic backup</h2><b id="c-title"></b></div>
+    <div class="card">
+      <p style="margin:0" id="c-text"></p>
+      <button class="btn" id="c-on" type="button">Turn on Google Drive backup</button>
+      <button class="btn ghost" id="c-off" type="button" hidden>Turn off</button>
+    </div>
+  </div>
+  <div class="sec-head"><h2>Send a copy</h2></div>
   <div class="card">
     <p style="margin:0 0 6px;font-weight:500">Your data is saved on this phone the moment you tap Save.</p>
     <p class="muted" style="margin:0" id="k-auto"></p>
@@ -244,8 +252,9 @@ dialog.sheet::backdrop{background:rgba(15,17,16,.42)}
   <div class="card">
     <p class="muted" style="margin:0">Your current data is backed up first, so a restore can always be undone.</p>
     <div id="k-snaps" style="margin-top:8px"></div>
-    <label for="k-import">Restore from a backup file</label>
-    <input id="k-import" type="file" accept=".json,application/json">
+    <button class="btn ghost" id="k-find" type="button">Find a backup file</button>
+    <p class="muted" style="margin:10px 0 0">Opens the folder of automatic backups on this phone. For Google Drive, open the ☰ menu and choose Drive.</p>
+    <input id="k-import" type="file" accept=".json,application/json" hidden>
   </div>
   <div class="sec-head"><h2>Recycle bin</h2></div><div class="card" id="t-list"></div>
   <div class="sec-head"><h2>History</h2><small>every add, edit and delete</small></div><div class="card" id="h-list"></div>

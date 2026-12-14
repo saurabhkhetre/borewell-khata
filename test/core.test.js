@@ -169,3 +169,24 @@ test('only the 30 newest backups are kept', () => {
   assert.deepEqual(del, names.slice(0, 3));
   assert.deepEqual(k.pruneList(names.slice(0, 5), 30), []);
 });
+
+test('a restored backup brings back every record with its original dates and entry times', () => {
+  const db = k.emptyDb();
+  k.upsert(db, 'worker', {id: 'w', name: 'गणेश', joined: '2026-01-05'}, Date.parse('2026-01-05T10:00'));
+  for (let i = 0; i < 500; i++) {
+    k.upsert(db, 'entry', {id: 'e' + i, kind: 'out', date: `2026-0${1 + i % 9}-15`, amt: 100 + i, cat: 'Worker advance', wk: 'w', note: '₹ "quoted", कारण'}, 1.7e12 + i * 1000);
+  }
+  k.upsert(db, 'bore', {id: 'b', date: '2026-02-01', customer: 'A', bill: 5}, 1.7e12);
+  k.softDelete(db, 'entry', 'e7', 1.8e12);
+  const back = k.pickNewest([JSON.stringify(db)]);
+  assert.deepEqual(back, db);   // dates, first-entered times, recycle bin and history included
+  assert.equal(k.countRecords(back), 501);
+});
+
+test('a reinstalled app can never write over the backup left by the previous install', () => {
+  assert.notEqual(k.backupName('2026-12-15', 'aaaa'), k.backupName('2026-12-15', 'bbbb'));
+  assert.equal(k.countRecords(k.emptyDb()), 0);
+  assert.equal(k.countRecords(null), 0);
+  const mixed = ['khata-2026-12-15-aaaa.json', 'khata-2026-11-01.json', 'khata-2026-12-14-zzzz.json'];
+  assert.deepEqual(k.pruneList(mixed, 2), ['khata-2026-11-01.json']);   // oldest day goes first, old and new names alike
+});

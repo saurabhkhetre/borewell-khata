@@ -65,7 +65,7 @@ function save() {
 function showSaveState() {
   const el = $('save-st');
   el.classList.toggle('bad', !!saveError);
-  el.textContent = saveError ? 'Not saved!' : backupAt
+  el.textContent = saveError ? 'Not saved!' : cloudSafe() && !cloudError ? `Backed up to ${cloud.place === 'Google Drive' ? 'Drive' : cloud.place}` : backupAt
     ? 'Backed up ' + new Date(backupAt).toLocaleTimeString('en-IN', {hour: 'numeric', minute: '2-digit'}) : 'Saved on phone';
 }
 $('save-st').onclick = () => saveError ? alert(saveError) : tab('more');
@@ -74,15 +74,27 @@ $('save-st').onclick = () => saveError ? alert(saveError) : tab('more');
 // (the Documents copy stays even if the app is uninstalled). Older days are kept for 30 days.
 let backupTimer, askedPermission = false;
 const scheduleBackup = () => { clearTimeout(backupTimer); backupTimer = setTimeout(autoBackup, 3000); };
+// leaving the app: don't wait for the timer, Android may stop us any moment
+document.addEventListener('visibilitychange', () => { if (document.hidden && backupTimer) autoBackup(); });
+const INSTALL = 'borewell-khata-install';
+function installId(renew) {
+  let id = localStorage.getItem(INSTALL);
+  if (!id || renew) localStorage.setItem(INSTALL, id = Math.random().toString(36).slice(2, 6).padEnd(4, '0'));
+  return id;
+}
 async function autoBackup() {
-  if (!FS || !(db.entries.length || db.bores.length || db.workers.length)) return;
+  clearTimeout(backupTimer); backupTimer = null;
+  if (!FS || !countRecords(db)) return;   // an empty app never writes a backup
   const json = JSON.stringify(db), name = `khata-${today()}.json`, done = [];
+  cloudBackup(json, db.rev);
   let problem = '';
   try { await writeFile(`snapshots/${name}`, json); await prune('snapshots', 'DATA'); done.push('in the app'); }
   catch (e) { problem = e.message; }
   try {
     if (!askedPermission && (await FS.checkPermissions()).publicStorage !== 'granted') { askedPermission = true; await FS.requestPermissions(); }
-    await writeFile(`BorewellKhata/auto/${name}`, json, 'DOCUMENTS');
+    const save = renew => writeFile(`BorewellKhata/auto/${backupName(today(), installId(renew))}`, json, 'DOCUMENTS');
+    // a file left by an earlier install can't be written to: use a new name and leave the old one alone
+    await save().catch(() => save(true));
     await prune('BorewellKhata/auto', 'DOCUMENTS');
     done.push('in Documents/BorewellKhata');
   } catch (e) { problem = e.message; }
@@ -90,6 +102,36 @@ async function autoBackup() {
   if (done.length) { backupAt = Date.now(); showSaveState(); }
   if (done.length < 2) backupInfo += ` Problem with one backup copy: ${problem}`;
   if (current() === 'more') renderMore();
+}
+// ---- automatic copy off the phone (Google Drive or similar), see BackupPlugin.java ----
+const Cloud = Native?.Backup;
+let cloud = {on: false}, cloudError = '', cloudBusy = false, cloudNext = null;
+const cloudSafe = () => !!(cloud.on && cloud.offPhone && cloud.at && Date.now() - cloud.at < 7 * 864e5);
+async function cloudBackup(json, rev) {
+  if (!cloud.on || cloud.rev === rev) return;
+  if (cloudBusy) { cloudNext = [json, rev]; return; }   // one write at a time; only the newest waits
+  cloudBusy = true;
+  try { cloud = await Cloud.write({data: json, rev}); cloudError = ''; }
+  catch (e) { cloudError = e.message; cloud = await Cloud.status().catch(() => cloud); }
+  cloudBusy = false;
+  const next = cloudNext; cloudNext = null;
+  showSaveState(); renderWarn();
+  if (current() === 'more') renderMore();
+  if (next) cloudBackup(...next);
+}
+async function turnOnCloud() {
+  let r;
+  try { r = await Cloud.choose({name: 'Borewell-Khata-backup.json'}); } catch (e) { return alert(e.message); }
+  if (r.cancelled) return;
+  const old = pickNewest([r.existing]);
+  // an existing backup was picked and it holds more than this phone does: that's a reinstall, not a new backup
+  if (countRecords(old) > countRecords(db)) {
+    if (!await restoreData(old, 'the file you picked')) { cloud = await Cloud.off(); renderMore(); return alert('Automatic backup was not turned on, so that backup stays untouched.'); }
+  }
+  cloud = r; cloud.rev = -1; cloudError = '';
+  if (!cloud.offPhone) alert('This file is on the phone itself, so it won\'t help if the phone is lost. To be safe, turn this off and choose Google Drive.');
+  if (countRecords(db)) await cloudBackup(JSON.stringify(db), db.rev);
+  showSaveState(); renderWarn(); renderMore();
 }
 async function prune(path, directory) {
   const {files} = await FS.readdir({path, directory});
@@ -219,7 +261,9 @@ $('e-del').onclick = () => {
   softDelete(db, 'entry', editE, Date.now());
   resetEntry(); commit(); closeSheet('e-sheet'); toast('Moved to Recycle bin');
 };
-$('e-list').onclick = e => { const it = e.target.closest('.item'); if (it) editEntry(it.dataset.id); };
+$('e-list').onclick = e => {
+  if (e.target.closest('[data-recover]')) return pickBackup();
+  const it = e.target.closest('.item'); if (it) editEntry(it.dataset.id); };
 $('f-month').oninput = $('f-q').oninput = () => renderEntries();
 
 function renderEntries() {
@@ -233,7 +277,10 @@ function renderEntries() {
   const l = inMonth.filter(e => !q || [e.cat, e.name, e.note].join(' ').toLowerCase().includes(q))
     .sort((a, b) => b.date.localeCompare(a.date) || (b.at || 0) - (a.at || 0));
   if (!l.length) {
-    $('e-list').innerHTML = q ? '<div class="empty"><b>No matches</b>Try a different word.</div>'
+    $('e-list').innerHTML = !countRecords(db) ? `<div class="empty"><b>Welcome</b>Tap Money out or Money in to add your first entry.
+        <p style="margin:18px 0 0"><b>Used this app before?</b>Get everything back with its original dates. Do this first, before adding anything.</p>
+        <button type="button" class="btn ghost" data-recover>Bring back my data</button></div>`
+      : q ? '<div class="empty"><b>No matches</b>Try a different word.</div>'
       : '<div class="empty"><b>No entries yet</b>Tap Money out or Money in to add the first one.</div>';
     return;
   }
@@ -608,13 +655,34 @@ $('w-pdf').onclick = $('r-pdf').onclick = $('k-pdf').onclick = sendLabourPdf;
 async function restoreData(d, from) {
   const next = migrate(d);
   if (!next) return alert('This is not a Borewell Khata backup file.');
-  if (!confirm(`Replace the data on this phone with the backup from ${from}?\n(${next.entries.length} entries, ${next.bores.length} points, ${next.workers.length} workers)\n\nYour current data is backed up first, so this can be undone.`)) return;
+  const has = countRecords(db);
+  if (!confirm(`${has ? 'Replace the data on this phone with' : 'Bring back'} the backup from ${from}?\n(${next.entries.length} entries, ${next.bores.length} points, ${next.workers.length} workers)\n\nAll dates and times stay as they were.${has ? ' Your current data is backed up first, so this can be undone.' : ''}`)) return;
   try { await safetyCopy('before-restore'); }
   catch (e) { return alert('Could not back up the current data first, so nothing was changed. ' + e.message); }
   next.rev = db.rev;   // save() makes it the newest copy
   next.log.push({t: Date.now(), op: 'restore-backup', type: 'all', id: from, before: null, after: null});
-  db = next; commit(); toast('Restored');
+  openW = null;
+  // show the newest month that has entries, so a restored app never looks empty
+  const last = next.entries.reduce((m, e) => e.date > m ? e.date : m, '').slice(0, 7);
+  if (last) $('f-month').value = $('r-month').value = last;
+  db = next; commit(); toast('Everything is back');
+  return true;
 }
+// the phone's file picker in the app; a normal file input in a browser
+async function pickBackup() {
+  if (!Cloud) return $('k-import').click();
+  let r, d = null;
+  try { r = await Cloud.open(); } catch (e) { return alert(e.message); }
+  if (r.cancelled) return;
+  try { d = JSON.parse(r.text); } catch { /* reported by restoreData */ }
+  await restoreData(d, r.name);
+}
+$('k-find').onclick = pickBackup;
+$('c-on').onclick = turnOnCloud;
+$('c-off').onclick = async () => {
+  if (!confirm(`Stop the automatic backup? The last copy stays in ${cloud.place}.`)) return;
+  cloud = await Cloud.off(); cloudError = ''; showSaveState(); renderWarn(); renderMore();
+};
 $('k-import').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   let d = null;
@@ -651,10 +719,23 @@ function fmtVal(k, v) {
   if (k === 'fill') { const f = findAny(v); return f ? `${fmtDate(f.date)} ${rs(f.amt)}` : '?'; }
   return String(v);
 }
+function renderCloud() {
+  $('c-card').hidden = !Cloud;
+  if (!Cloud) return;
+  $('c-title').textContent = cloud.on ? `On · ${cloud.place}` : cloud.lost ? 'Stopped' : 'Off';
+  $('c-title').className = cloud.on && cloud.offPhone && !cloudError ? 'in' : cloud.on || cloud.lost ? 'out' : '';
+  $('c-text').textContent = cloud.lost ? 'The backup file can no longer be reached. Turn it on again to stay safe.'
+    : !cloud.on ? 'Do this once. After that, every change is copied to your Google Drive by itself, so your data is safe even if the phone is lost, broken or the app is deleted. On the next screen open the ☰ menu, choose Drive, then tap Save.'
+    : !cloud.offPhone ? 'This copy is on the phone itself. Turn it off, then on again, and choose Google Drive.'
+    : cloudError ? `The last copy didn't go through. It will be tried again after the next change or when you reopen the app. (${cloudError})`
+    : cloud.at ? `Last copied ${fmtTime(cloud.at)}. Drive uploads it when there is internet.` : 'The first copy is made as soon as you add something.';
+  $('c-on').hidden = cloud.on; $('c-off').hidden = !cloud.on;
+}
 async function renderMore() {
+  renderCloud();
   const d = db.lastBackup ? Math.floor((Date.now() - db.lastBackup) / 864e5) : null;
   $('k-last').textContent = d === null ? 'No backup sent off this phone yet.' : `Last backup sent: ${d === 0 ? 'today' : d + ' day(s) ago'}.`;
-  $('k-auto').textContent = FS ? backupInfo || 'Automatic backup runs a few seconds after each change.' : 'Automatic daily backups work in the installed app.';
+  $('k-auto').textContent = FS ? backupInfo || 'Automatic backup runs a few seconds after each change.' : 'Automatic backups work in the installed app.';
 
   $('t-list').innerHTML = !db.trash.length ? '<p class="muted" style="margin:0">Empty. Anything you delete comes here first and can be brought back.</p>' :
     [...db.trash].sort((a, b) => b.deletedAt - a.deletedAt).map(x => `<div class="line block">${esc(label(x.type, x.rec))}<br>
@@ -692,10 +773,18 @@ function render() {
   fillSelect('b-fill', dieselFills(), f => `${fmtDate(f.date)} · ${rs(f.amt)}${f.qty ? ' · ' + f.qty + ' L' : ''}${f.name ? ' · ' + esc(f.name) : ''}`);
   renderEntries(); renderWorkers(); renderBores(); renderReport();
   if (current() === 'more') renderMore();
-  // a weekly nudge to get a copy off the phone, in case the phone itself is lost
+  renderWarn();
+}
+// until a copy is kept off the phone automatically, remind once a week
+function renderWarn() {
   const d = db.lastBackup ? Math.floor((Date.now() - db.lastBackup) / 864e5) : null;
   const hasData = db.entries.length + db.bores.length + db.workers.length > 0;
-  $('warn').hidden = !(hasData && (d === null || d >= 7));
+  $('warn').hidden = !hasData || cloudSafe() || (d !== null && d < 7 && !cloud.lost && !cloudError);
+  if (Cloud) {
+    $('warn').textContent = cloud.lost || cloudError ? 'Your automatic backup has a problem. Tap to check it.'
+      : 'Keep your data safe even if this phone is lost: turn on automatic backup to Google Drive. Tap here.';
+    return;
+  }
   $('warn').textContent = d === null ? 'Send a backup to WhatsApp or Drive once a week, in case the phone is lost. Tap here.'
     : `Last backup sent off this phone was ${d} days ago. Tap here to send one.`;
 }
@@ -709,6 +798,7 @@ function render() {
   render();
   if (FS) {
     navigator.storage?.persist?.();
+    if (Cloud) { cloud = await Cloud.status().catch(() => cloud); showSaveState(); renderWarn(); }
     scheduleBackup();
     Native.App?.getInfo().then(i => { $('app-ver').textContent = 'v' + i.version; }).catch(() => {});
     // Android back button: close what's open, then go to Entry, then leave the app in the background
