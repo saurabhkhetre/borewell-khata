@@ -30,7 +30,8 @@ Names and amounts in the screenshots are made up.
 - **Diesel vs earning:** link points to the diesel fill they were drilled on to see what each fill earned.
 - **Reports:** monthly in/out/profit, spending by category, worker totals, money pending from customers.
 - **Send to WhatsApp:** all data as 3 Excel sheets plus a backup file, or a printable **labour report PDF**.
-- **Light and dark mode**, Marathi/Hindi names supported, large tap targets, and digits that line up in columns.
+- **In 6 languages:** मराठी, हिन्दी, தமிழ், తెలుగు, ಕನ್ನಡ and English, chosen on first start and changeable any time. Saved data stays the same whatever the language.
+- **Light and dark mode**, large tap targets, and digits that line up in columns.
 
 ## Your data is protected
 
@@ -117,6 +118,13 @@ Money is always stored as whole paise (integers), never floating-point rupees.
 Android only accepts an update signed with the **same key** as the installed app. If the key is lost, an
 update can't be installed over the old app, and uninstalling erases the app's data (the backups in
 Documents remain). Keep a private copy of `keystore/` off your computer.
+
+## Translations
+
+Each language is one file in [`www/lang/`](www/lang): the English text on the left, the translation on the right.
+They were written carefully but **not yet reviewed by native speakers**, so corrections are very welcome: change
+the right-hand side only and keep `{placeholders}` as they are. `npm test` checks that nothing is missing or broken.
+To add a language, copy one file, translate it, and add it to `LANGS` in `www/i18n.js` and to `index.html`.
 
 ## Contributing
 
